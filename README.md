@@ -33,8 +33,8 @@ python fourier-synthesis/main.py    # Generates waveform & spectrogram plots in 
 ## Validation (Helmholtz Eigenvalues)
 
 Computed eigenvalues $k^2$ compared against exact Dirichlet solutions:
-* **Unit square $[0,1]^2$:** $k^2_{m,n} = (m\pi)^2 + (n\pi)^2$ for $m, n \ge 1$.
-* **Circle ($R = 0.5$):** $k^2_{m,n} = (j_{m,n} / R)^2$, where $j_{m,n}$ is the $n$-th positive zero of the Bessel function $J_m$ (`scipy.special.jn_zeros`).
+- **Unit square $[0,1]^2$:** $k^2_{m,n} = (m\pi)^2 + (n\pi)^2$ for $m, n \ge 1$.
+- **Circle ($R = 0.5$):** $k^2_{m,n} = (j_{m,n} / R)^2$, where $j_{m,n}$ is the $n$-th positive zero of the Bessel function $J_m$ (`scipy.special.jn_zeros`).
 
 | Shape | Grid $N$ | $h = 1/(N+1)$ | Mode 1 Numeric | Mode 1 Exact | Mode 1 Rel. Error | Max Rel. Error (6 modes) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -47,27 +47,31 @@ Computed eigenvalues $k^2$ compared against exact Dirichlet solutions:
 | Circle | 100 | 0.00990 | 22.8248 | 23.1327 | 1.3312% | 1.4774% |
 | Circle | 150 | 0.00662 | 22.9457 | 23.1327 | 0.8085% | 0.8488% |
 
-*(On the rectangle, error shrinks at $O(h^2)$; on the circle, Cartesian staircasing of the curved boundary limits convergence to roughly $O(h)$.)*
+(On the rectangle, error shrinks at $O(h^2)$; on the circle, Cartesian staircasing of the curved boundary limits convergence to roughly $O(h)$.)
 
-![Rectangle Modes](docs/modes_rectangle.png)
+### Normal Mode Gallery
+
+| Rectangular Membrane | Circular Membrane | L-Shaped Membrane |
+| :---: | :---: | :---: |
+| ![Rectangle Modes](docs/modes_rectangle.png) | ![Circle Modes](docs/modes_circle.png) | ![L-Shape Modes](docs/modes_l_shape.png) |
 
 ---
 
 ## Ripple Tank Physics
 
-* **Superposition:** Because the wave equation is linear, waves from multiple clicks or slits pass through each other without distortion; amplitudes simply add.
-* **Huygens-style diffraction & slits:** When a plane wave hits the barrier, each open slit acts like a secondary source of circular wavelets. Setting **Number of Slits = 1** shows single-slit diffraction (strongest when slit width $\approx \lambda$); **Number of Slits = 2** produces Young's double-slit constructive/destructive interference fringes.
+- **Superposition:** Because the wave equation is linear, waves from multiple clicks or slits pass through each other without distortion; amplitudes simply add.
+- **Huygens-style diffraction & slits:** When a plane wave hits the barrier, each open slit acts like a secondary source of circular wavelets. Setting **Number of Slits = 1** shows single-slit diffraction (strongest when slit width $\approx \lambda$); **Number of Slits = 2** produces Young's double-slit constructive/destructive interference fringes.
 
 ---
 
 ## Limitations
 
-* **Reflecting walls (ripple tank):** Outer boundaries are fixed at $u = 0$ (Dirichlet), so waves reflect back into the tank rather than exiting.
-* **Cartesian staircasing (drum modes):** Curved boundaries like the circle are approximated on a square grid, reducing accuracy compared to boundary-fitted finite elements.
-* **Grid dispersion:** The 5-point Laplacian is slightly anisotropic, so diagonal wavefronts travel at a slightly different speed than axial ones at coarse resolutions.
+- **Reflecting walls (ripple tank):** Outer boundaries are fixed at $u = 0$ (Dirichlet), so waves reflect back into the tank rather than exiting.
+- **Cartesian staircasing (drum modes):** Curved boundaries like the circle are approximated on a square grid, reducing accuracy compared to boundary-fitted finite elements.
+- **Grid dispersion:** The 5-point Laplacian is slightly anisotropic, so diagonal wavefronts travel at a slightly different speed than axial ones at coarse resolutions.
 
 ## Future Work
 
-* Absorbing boundary conditions (e.g., Mur or PML sponge layer) in the ripple tank to eliminate wall reflections.
-* Audio synthesis of a struck drum by superposing damped sinusoids at the computed eigenfrequencies $\omega_i \propto \sqrt{k_i^2}$.
-* Fringe-spacing measurement overlay in the ripple tank to verify $\lambda = a x / D$.
+- Absorbing boundary conditions (e.g., Mur or PML sponge layer) in the ripple tank to eliminate wall reflections.
+- Audio synthesis of a struck drum by superposing damped sinusoids at the computed eigenfrequencies $\omega_i \propto \sqrt{k_i^2}$.
+- Fringe-spacing measurement overlay in the ripple tank to verify $\lambda = a x / D$.
