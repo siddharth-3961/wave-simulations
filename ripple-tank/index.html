@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D Ripple Tank Simulation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 24px 16px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    p.hint { margin: 0 0 16px; color: #aaa; font-size: 0.9rem; }
+    #canvas-holder canvas { border: 1px solid #333; cursor: crosshair; }
+    .controls {
+      margin-top: 16px;
+      width: 400px;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .row input[type="range"] { flex: 1; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    button {
+      padding: 6px 12px;
+      background: #2a2a2a;
+      color: #eee;
+      border: 1px solid #555;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: #3a3a3a; }
+    button.active { background: #1d4ed8; border-color: #3b82f6; }
+  </style>
+</head>
+<body>
+  <h1>2D Interactive Ripple Tank</h1>
+  <p class="hint">Click anywhere on the tank to drop a Gaussian ripple, or emit a plane wave.</p>
+
+  <div id="canvas-holder"></div>
+
+  <div class="controls">
+    <div class="row">
+      <label for="slitSep">Slit Separation (<span id="slitSepVal">10</span>)</label>
+      <input id="slitSep" type="range" min="0" max="30" value="10" step="1" />
+    </div>
+    <div class="row">
+      <label for="slitWidth">Slit Width (<span id="slitWidthVal">5</span>)</label>
+      <input id="slitWidth" type="range" min="0" max="15" value="5" step="1" />
+    </div>
+    <div class="row">
+      <label for="numSlits">Number of Slits (<span id="numSlitsVal">2</span>)</label>
+      <input id="numSlits" type="range" min="0" max="10" value="2" step="1" />
+    </div>
+    <div class="buttons">
+      <button id="continuousBtn">Continuous Plane Wave</button>
+      <button id="pulseBtn">Emit Pulse</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <script src="wavebox.js"></script>
+</body>
+</html>
